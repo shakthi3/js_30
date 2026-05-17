@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Online Shopping</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <h2>Shop</h2>
+      <div class="cart" style="font-size: 25px">
+        Cart: <span id="cart-count">0</span>
+      </div>
+    </nav>
+
+    <div class="container" id="product-list"></div>
+    <script>
+      const products = [
+        { id: 1, name: "Shoes", price: 1000 },
+        { id: 2, name: "Shirt", price: 500 },
+        { id: 3, name: "Watch", price: 1500 },
+      ];
+
+      let cartCount = 0;
+
+      const productList = document.getElementById("product-list");
+      const cartDisplay = document.getElementById("cart-count");
+
+      // Display products
+      products.forEach((product) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+    <h3>${product.name}</h3>
+    <p>Price: ₹${product.price}</p>
+    <button onclick="addToCart()">Add to Cart</button>
+  `;
+
+        productList.appendChild(card);
+      });
+
+      // Add to cart function
+      function addToCart() {
+        cartCount++;
+        cartDisplay.textContent = cartCount;
+      }
+    </script>
+  </body>
+</html>
